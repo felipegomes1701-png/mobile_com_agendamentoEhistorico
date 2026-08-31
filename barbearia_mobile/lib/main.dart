@@ -2,27 +2,28 @@ import 'package:flutter/material.dart';
 import 'telas/login.dart';
 
 void main() {
-  runApp(const MeuAplicativo());
+  runApp(const MyApp());
 }
 
-class MeuAplicativo extends StatelessWidget {
-  const MeuAplicativo({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: 'Barbearia do Oráculo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primaryColor: Colors.black,
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
-          ),
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF001E4F),
+        primaryColor: const Color(0xFF2B99C4),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFF2B99C4),
+          secondary: Color(0xFF155269),
+          surface: Color(0xFF001E4F),
         ),
       ),
-      home: const login(),
+      home: const LoginScreen(),
     );
   }
 }

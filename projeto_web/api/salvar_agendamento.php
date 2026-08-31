@@ -1,56 +1,84 @@
 <?php
+ini_set('display_errors', 0);
+error_reporting(E_ALL);
+
 header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
+header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
 
 if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
-    http_response_code(200);
-    exit();
+    exit(0);
 }
 
-include_once '../conexao.php'; 
+header("Content-Type: application/json; charset=UTF-8");
 
-$data_input = json_decode(file_get_contents("php://input"), true);
-
-if (
-    !empty($data_input['id_cliente']) &&
-    !empty($data_input['id_funcionario']) &&
-    !empty($data_input['data_agendamento']) &&
-    !empty($data_input['horario'])
-) {
-    $id_cliente = $data_input['id_cliente'];
-    $id_funcionario = $data_input['id_funcionario'];
-    
-    // O Flutter envia a data como YYYY-MM-DD. Vamos remover os traços para virar YYYYMMDD (formato seguro do SQL Server)
-    $data_limpa = str_replace('-', '', $data_input['data_agendamento']);
-    $horario = $data_input['horario'] . ':00'; // Ex: 14:00:00
-    
-    // Monta a string no formato padrão seguro: 'YYYYMMDD HH:mm:ss'
-    $data_hora_sql = $data_limpa . ' ' . $horario;
-    $status = 'Agendado';
-
-    try {
-        // Usamos CAST para garantir que o SQL Server entenda perfeitamente como datetime
-        $sql = "INSERT INTO agendamento (data_hora, status, id_cliente, id_funcionario) 
-                VALUES (CAST(:data_hora AS DATETIME), :status, :cliente, :funcionario)";
-        
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':data_hora', $data_hora_sql);
-        $stmt->bindParam(':status', $status);
-        $stmt->bindParam(':cliente', $id_cliente);
-        $stmt->bindParam(':funcionario', $id_funcionario);
-
-        if ($stmt->execute()) {
-            echo json_encode(array("status" => "sucesso", "mensagem" => "Agendamento realizado com sucesso!"));
-        } else {
-            echo json_encode(array("status" => "erro", "mensagem" => "Não foi possível salvar o agendamento."));
-        }
-
-    } catch (Exception $e) {
-        echo json_encode(array("status" => "erro", "mensagem" => "Erro no banco: " . $e->getMessage()));
+try {
+    $conexao_path = __DIR__ . "/../conexao.php";
+    if (!file_exists($conexao_path)) {
+        $conexao_path = __DIR__ . "/../../conexao.php";
     }
-} else {
-    echo json_encode(array("status" => "erro", "mensagem" => "Dados incompletos enviados."));
+    include($conexao_path);
+
+    if (!isset($pdo)) {
+        echo json_encode(["status" => "erro", "mensagem" => "Erro de conexão com o banco de dados."]);
+        exit;
+    }
+
+    $inputData = json_decode(file_get_contents('php://input'), true);
+
+    $id_cliente = $inputData['id_cliente'] ?? $_POST['id_cliente'] ?? '';
+    $id_funcionario = $inputData['id_funcionario'] ?? $_POST['id_funcionario'] ?? '';
+    $id_servico = $inputData['id_servico'] ?? $_POST['id_servico'] ?? '';
+    $data_agendamento = $inputData['data_agendamento'] ?? $_POST['data_agendamento'] ?? '';
+    $horario = $inputData['horario'] ?? $_POST['horario'] ?? '';
+
+    // Formato padrão ISO seguro para o SQL Server (Ex: 2026-06-06 09:00:00)
+    $data_hora = (!empty($data_agendamento) && !empty($horario)) ? "$data_agendamento $horario:00" : '';
+
+    if (empty($id_cliente) || empty($id_funcionario) || empty($id_servico) || empty($data_hora)) {
+        echo json_encode(["status" => "erro", "mensagem" => "Preencha todos os campos obrigatórios."]);
+        exit;
+    }
+
+    // 1. Verifica conflito convertendo explicitamente no SQL Server
+    $sqlVerifica = "SELECT COUNT(*) as total FROM agendamento WHERE id_funcionario = ? AND data_hora = CONVERT(datetime, ?, 120) AND status != 'Cancelado'";
+    $stmtVerifica = $pdo->prepare($sqlVerifica);
+    $stmtVerifica->execute([$id_funcionario, $data_hora]);
+    $rowVerifica = $stmtVerifica->fetch(PDO::FETCH_ASSOC);
+
+    if ($rowVerifica['total'] > 0) {
+        echo json_encode(["status" => "erro", "mensagem" => "Este horário já está ocupado com este profissional."]);
+        exit;
+    }
+
+    // 2. Insere o agendamento forçando o CAST/CONVERT para datetime no SQL Server
+    $sqlInsere = "INSERT INTO agendamento (data_hora, status, id_cliente, id_funcionario) VALUES (CONVERT(datetime, ?, 120), 'Agendado', ?, ?)";
+    $stmtInsere = $pdo->prepare($sqlInsere);
+    $sucessoInsere = $stmtInsere->execute([$data_hora, $id_cliente, $id_funcionario]);
+
+    if (!$sucessoInsere) {
+        echo json_encode(["status" => "erro", "mensagem" => "Erro ao inserir o agendamento."]);
+        exit;
+    }
+
+    // 3. Recupera o ID gerado
+    $id_agendamento = $pdo->lastInsertId();
+    if (empty($id_agendamento) || $id_agendamento == 0) {
+        $stmtId = $pdo->query("SELECT MAX(id_agendamento) as id FROM agendamento");
+        $rowId = $stmtId->fetch(PDO::FETCH_ASSOC);
+        $id_agendamento = $rowId['id'];
+    }
+
+    // 4. Insere na tabela de relacionamento
+    $sqlServico = "INSERT INTO agendamento_servico (id_agendamento, id_servico) VALUES (?, ?)";
+    $stmtServico = $pdo->prepare($sqlServico);
+    $stmtServico->execute([$id_agendamento, $id_servico]);
+
+    echo json_encode(["status" => "sucesso", "mensagem" => "Agendamento realizado com sucesso!"]);
+
+} catch (PDOException $e) {
+    echo json_encode(["status" => "erro", "mensagem" => "Erro no banco: " . $e->getMessage()]);
+} catch (Exception $e) {
+    echo json_encode(["status" => "erro", "mensagem" => "Erro interno no servidor."]);
 }
 ?>
