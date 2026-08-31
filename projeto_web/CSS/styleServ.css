@@ -1,0 +1,269 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+:root{
+    --primaria: #001E4F;
+    --secundaria: #155269;
+    --terciaria: #2B99C4;
+    --hover:#0041AB;
+}
+
+body{
+    background: linear-gradient(to bottom, #000117, #001E4F);
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ========================================= */
+/* NAVBAR */
+/* ========================================= */
+
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,1,23,0.8);
+    position: fixed;
+    z-index: 1000;
+    top:0;
+    left: 0;
+    padding: 0px 40px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.logo{
+    height: 80px;
+}
+
+.menu{
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    flex-wrap: wrap;
+    transition: all 0.4s ease;
+}
+
+.menu a{
+    text-decoration: none;
+}
+
+.menu li{
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+    color: white;
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    list-style: none;
+}
+
+.menu li::after{
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: var(--terciaria);
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.menu li:hover::after{
+    width: 100%;
+}
+
+.menu li:hover{
+    color: var(--terciaria);
+}
+
+/* ========================================= */
+/* MENU MOBILE */
+/* ========================================= */
+
+.mobile-menu{
+    display: none;
+    cursor: pointer;
+}
+
+.mobile-menu div{
+    width: 32px;
+    height: 2px;
+    background: white;
+    margin: 8px;
+}
+
+/* ========================================= */
+/* CONTAINER DOS CARDS */
+/* ========================================= */
+
+.container-servicos{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 180px 20px 80px;
+}
+
+/* ========================================= */
+/* CARD */
+/* ========================================= */
+
+.card{
+    background: white;
+    width: 380px;
+    min-height: 520px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+    transition: 0.4s ease;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+}
+
+.card-header{
+    background: #000117;
+    color: white;
+    padding: 25px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ========================================= */
+/* CARD BODY */
+/* ========================================= */
+
+.card-body{
+    padding: 30px;
+}
+
+/* ========================================= */
+/* PREÇO */
+/* ========================================= */
+
+.price{
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 20px 0 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: black;
+    gap: 5px;
+}
+
+.price span{
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+.old-price{
+    color: red;
+    text-decoration: line-through;
+    font-size: 1rem !important;
+    margin-top: 20px !important;
+}
+
+/* ========================================= */
+/* BENEFÍCIOS */
+/* ========================================= */
+
+.beneficios{
+    list-style: none;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.beneficios li{
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: black;
+}
+
+/* ========================================= */
+/* CHECK */
+/* ========================================= */
+
+.check{
+    width: 18px;
+    height: 18px;
+    border: 2px solid black;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.check::after{
+    content: '✓';
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* ========================================= */
+/* BOTÃO */
+/* ========================================= */
+
+.btn-agendar{
+    background: var(--primaria);
+    color: white;
+    padding: 18px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-agendar:hover{
+    background: var(--hover);
+    transform: scale(1.03);
+}
+
+/* ========================================= */
+/* RESPONSIVO */
+/* ========================================= */
+
+@media(max-width:768px){
+
+    .nav{
+        padding: 10px 20px;
+    }
+
+    .menu{
+        gap: 20px;
+    }
+
+    .logo{
+        height: 70px;
+    }
+
+    .container-servicos{
+        padding-top: 150px;
+    }
+
+    .card{
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .price{
+        font-size: 3rem;
+    }
+}

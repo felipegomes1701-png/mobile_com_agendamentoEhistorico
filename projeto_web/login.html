@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Barbearia Elegance</title>
+  <link rel="stylesheet" href="./CSS/stlcadlog.css">
+  <link rel="shortcut icon" href="img/o grande oráculo.png" type="image/x-icon">
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <header>
+            <nav class="nav">
+            <img src="img/o grande oráculo.png" alt="" class="logo">
+
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+
+            </div>
+
+            <ul class="menu">
+                <a href="index.html"><li>Home</li></a>
+                <a href="servicos.html"><li>Serviços</li></a>
+                <a href="login.html"><li>Login</li></a>
+                
+            </ul>
+        </nav>
+  </header>
+
+  <div class="container">
+    <div class="logo">
+      <h1>BARBEARIA</h1>
+     
+    </div>
+
+    <h2>Bem-vindo de volta</h2>
+
+    <form id="loginForm" action="testeLogin.php" method="POST">
+      <div class="form-group">
+        <label for="email">E-mail ou Telefone</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" autocomplete="none" required>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox"> Lembrar de mim
+        </label>
+        <a href="#">Esqueceu a senha?</a>
+      </div>
+      
+      <button type="submit" name="submit"  class="btn-login">ENTRAR</button>
+    </form>
+
+    <div class="separator">
+      <span>ou</span>
+    </div>
+
+    <div class="links">
+      <p>Não tem conta? <a href="cadastro.html">Cadastre-se agora</a></p>
+    </div>
+
+    <div class="footer">
+      © 2026 Barbearia do Oráculo • Todos os direitos reservados
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

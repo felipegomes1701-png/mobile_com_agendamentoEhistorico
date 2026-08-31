@@ -1,0 +1,576 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #fff;
+}
+
+:root{
+    --primaria: #001E4F;
+    --secundaria: #155269;
+    --terciaria: #2B99C4;
+    --hover:#0041AB;
+    
+}
+
+/* ZAp na tela */
+.zap {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 70px;
+    z-index: 1000;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+
+.zap:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Navegador */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 40px;
+    background: rgba(0,1,23,0.8);
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+}
+
+
+.logo {
+    height: 80px;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    flex-wrap: wrap;
+    transition: all 0.4s ease;
+}
+
+a{
+    text-decoration: none;
+}
+
+.menu li {
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+    text-decoration: none;
+    color: white;
+    font-size: clamp(0.6rem, 5vw, 1.5rem);
+}
+
+.menu li::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #155269;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.menu li:hover::after {
+    width: 100%;
+}
+
+.menu li:hover {
+    color: #155269;
+}
+
+/* Main */
+.imgPrincipal {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    filter: brightness(40%);
+}
+
+.principal {
+    position: relative;
+}
+
+.principalText {
+    position: absolute;
+    top: 23%;
+    left: 10%;
+    line-height: 1.2;
+    font-size: clamp(1.8rem,4vw,5rem);
+    max-width: 500px;
+    animation: aparecer 2s ease;
+}
+
+.agendar {
+    position: absolute;
+    top: 60%;
+    left: 10%;
+    padding: 15px 35px;
+    border: none;
+    background: var(--primaria);
+    color: var(--terciaria);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: 0.3s;
+    animation: aparecer 2s ease;
+    font-size: clamp(1rem,2vw,3rem);
+}
+
+.agendar:hover {
+    background: var(--hover);
+    transform: scale(1.05);
+}
+
+
+
+
+
+/* SEÇÕES */
+.apresentacao,.trabalhos,.complemento {
+    margin-bottom: 100px;
+    animation: aparecer 1s ease;
+    padding: 2em;
+}
+
+
+/* TITULOS */
+.trabalhosH1,.complementoH1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--terciaria);
+    text-align: center;   
+}
+
+
+/* Apresentação */
+.apresentacao{
+    background: linear-gradient(to bottom, #001E4F,#0041AB);
+    width: 100%;
+}
+
+.apresentacaoH1{
+    font-size: 2.5rem;
+    margin-bottom: 100px;
+    color: var(--terciaria);
+    text-align: center;   
+    text-shadow: -3px 2px 8px #000117;
+    animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+}
+
+
+.apresentacaoCabelos {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center ;
+    gap: clamp(30px,2vw,40px);
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.apresentacaoCabelos li {
+    border-radius: 20px;
+    cursor: pointer;
+    width: clamp(20rem,20vw,80rem);
+    height: clamp(30rem,20vw,80rem);
+    box-shadow: -5px 7px 10px black;
+    animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+    
+}
+
+.apresentacaoCabelos li img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    
+}
+
+.card {
+    position: relative;
+    width: 300px;
+}
+
+.card2 {
+    position: relative;
+    width: 300px;
+    margin-bottom: 6%;
+
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.card2 img {
+    width: 100%;
+    display: block;
+    
+}
+
+.img2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+
+.card:hover .img2 {
+    opacity: 1;
+}
+
+.card2:hover .img2{
+    opacity: 1;
+}
+
+
+/*Serviços*/
+.trabalhos{
+    background-color: #0d0d0d;
+    padding: 3rem 0 6rem 0  ;
+    width: 100%;
+
+}
+
+.trabalhosH1{
+    margin-top: -70px;
+    margin-bottom: 50px;
+    animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+
+}
+
+.trabalhosServ{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center ;
+    gap: 5rem;
+    align-items: center;
+    animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+
+}
+
+
+
+.trabalhosServ h2{
+    text-align: center;
+    font-size: 24pt;
+    background-color: var(--primaria);
+    border-radius: 30px;
+    padding: 10px
+}
+
+.trab{
+    width: clamp(19rem,23vw,50rem);
+    height: clamp(19rem, 23vw,50rem);
+    box-shadow: -5px 7px 10px black;
+    border-radius: 50px;
+    margin-top: 10%;
+    transition: 0.3s ease-in-out;
+    
+}
+
+
+
+.trabalhosServ li img{
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50px;
+    filter: grayscale(100%);
+
+    transition: 0.3s ease-in-out;
+}
+
+.trabalhosServ li img:hover{
+    filter: grayscale(0%);
+    transform: scale(1.06) translateY(-14px);
+}
+
+
+
+/* TEXTO LONGO */
+.complemento{
+    background: linear-gradient(to bottom, #001E4F,#0041AB);
+    padding: 3rem 0 10rem 0  ;
+    width: 100%;
+        animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+
+}
+
+.complementoP{
+    background-color: #000117;
+    margin: 5rem clamp(0rem, 10vw, 20rem) 0 clamp(0rem, 10vw, 20rem);
+    padding: 3rem;
+    border-radius: 20px;
+    animation: surgir 1ms ease-in-out;
+    animation-timeline: view();
+    animation-range: cover 0% cover 55%;
+}
+
+.complemento p {
+    margin-bottom: 15px;
+    color: #ccc;
+    text-align: center;
+    font-size: clamp(1rem,5vw,1.3rem);
+    
+
+}
+
+/* FOOTER */
+footer{
+    width: 90%;  
+}
+
+footer .rodaPe{
+    display: flex;
+    flex-wrap: wrap ;
+    justify-content: center;
+    gap: 2.5rem;
+    margin: -2% 0 0 3%;
+}
+
+footer ul{
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: -3% 0 0 3%;
+}
+
+footer li{
+    list-style: none;
+    color: darkgray;
+    
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    body{
+        overflow-x: hidden;
+    }
+    
+    .nav {
+        
+        gap: 15px;
+    }
+
+    .menu{
+       position: absolute;
+        top: 14vh;
+        left: 0;
+        width: 50vw;
+        height:88vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        border-radius: 10px;
+        background: rgba(0,1,23);
+        transform: translateX(204%);
+        transition: transform 0.9 ease-in-out;
+    }
+
+    .menu.active{
+        
+        transform: translateX(104%);
+    }
+
+    .menu li {
+        background-color: #0041AB;
+        padding: 1rem 2rem;
+        border-radius: 40px;
+        margin-left: 0;
+    }
+
+
+
+
+    .mobile-menu{
+        display: block;
+        cursor: pointer;
+    }
+
+    
+
+    .mobile-menu div{
+        width: 32px;
+        height: 2px;
+        background-color: white;
+        margin: 8px;
+    }
+
+    
+
+}
+
+/* ANIMAÇÃO */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes surgir{
+    from{
+        opacity: 0;
+        transform: -100hw 0;
+        transform: translateY(100px);
+    }
+
+    to{
+        opacity: 1;
+        transform: 00 ;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================= PERFIL ================= */
+
+.perfil {
+    background: linear-gradient(to bottom, #000117, #001E4F);
+    min-height: 100vh;
+}
+
+.perfil-container {
+    padding-top: 140px;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.perfil-card {
+    background-color: rgba(0, 1, 23, 0.9);
+    border: 2px solid var(--terciaria);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    box-shadow: 0 0 20px rgba(43, 153, 196, 0.3);
+}
+
+.perfil-foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--terciaria);
+    object-fit: cover;
+    margin-bottom: 1rem;
+    background-color: var(--terciaria);
+}
+
+.perfil-card h1 {
+    color: var(--terciaria);
+    margin-bottom: 1rem;
+}
+
+.perfil-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.perfil-info p {
+    background-color: var(--primaria);
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+
+.pontos{
+    text-align: center;
+    background-color: var(--primaria);
+    border-radius: 25px;
+    padding: 20px;
+    margin: 1rem 30rem 0 30rem;
+    font-size: 1.5rem;
+    
+    
+}
+
+.historico-card {
+    background-color: rgba(0, 1, 23, 0.9);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(43, 153, 196, 0.3);
+}
+
+.historico-card h2 {
+    text-align: center;
+    color: var(--terciaria);
+    margin-bottom: 2rem;
+}
+
+.historico-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.historico-card th {
+    background-color: var(--primaria);
+    color: white;
+    padding: 15px;
+}
+
+.historico-card td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #2b99c449;
+}
+
+.historico-card tr:hover {
+    background-color: rgba(43, 153, 196, 0.1);
+}
+
+
+@media (max-width: 768px) {
+
+    .perfil-container {
+        padding-top: 120px;
+    }
+
+    .perfil-info {
+        flex-direction: column;
+    }
+
+    .historico-card {
+        overflow-x: auto;
+    }
+
+    .historico-card table {
+        min-width: 500px;
+    }
+}
+

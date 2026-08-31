@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro </title>
+  <link rel="stylesheet" href="./CSS/stlcadlog.css">
+  <link rel="shortcut icon" href="img/o grande oráculo.png" type="image/x-icon">
+
+  
+  <script src="script.js" defer></script> 
+
+</head>
+<body>
+
+  <header>
+            <nav class="nav">
+            <img src="img/o grande oráculo.png" alt="" class="logo">
+
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+
+            </div>
+
+            <ul class="menu">
+                <a href="index.html"><li>Home</li></a>
+                <a href="servicos.html"><li>Serviços</li></a>
+                <a href="login.html"><li>Login</li></a>
+                
+            </ul>
+        </nav>
+  </header>
+
+
+  <div class="containerCadastro">
+    <div class="logo">
+      <h1>BARBEARIA</h1>
+     
+    </div>
+
+    <h2>Crie sua conta</h2>
+    <p class="subtitle">Cadastre-se e agende seus cortes facilmente</p>
+
+    <form id="cadastroForm" action="confirma-cadastro.php" method="POST" novalidate>
+      <div class="form-group">
+        <label for="nome">Nome completo</label>
+        <input type="hidden" name="acao" value="cadastro">
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+      </div>
+      <div class="erro" id="erro-nome"></div>
+      <br/>
+
+      <div class="form-group">
+        <label for="telefone">Telefone (WhatsApp)</label>
+        <input type="tel" id="telefone" name="telefone" placeholder= "(00) 00000-0000" maxlength="15" required>
+      </div>
+      <div class="erro" id="erro-telefone"></div>
+      <br/>
+
+
+
+
+
+
+
+      <div class="form-group">
+       <label for="cpf">CPF</label>
+       <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+      </div>
+      <div class="erro" id="erro-cpf"></div>
+      <br/>
+       
+
+      <div class="form-group">
+        <label for="dataNascimento">Data de Nascimento</label>
+        <input type="date" id="dataNascimento" name="dataNascimento" required>
+        </div>
+        <div class="erro" id="erro-data"></div>
+        <br/>
+
+ 
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Digite seu melhor e-mail"required>
+      </div>
+      <div class="erro" id="erro-email"></div>
+      <br/>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha(Minímo de 6 caracteres)" autocomplete="none" required>
+       
+      </div>
+
+      <div class="erro" id="erro-senha"></div>
+      <br/>
+
+      <div class="form-group">
+        <label for="confirmar-senha">Confirmar senha</label>
+        <input type="password" id="confirmar-senha" name ="confirmar-senha" placeholder="Confirme sua senha" required>
+      </div>
+            <div class="erro" id="erro-confirmar"></div>
+            <br/>
+
+      <div class="termos">
+        <label>
+          <input type="checkbox" id="termosepoliticas" name="termosepoliticas" required>
+          Li e aceito os <a href="termos.html">Termos de Uso</a> e <a href="politica.html">Política de Privacidade</a>
+        </label>
+      </div>
+      <div class="erro" id="erro-termosepoliticas"></div>
+      <br/>
+
+      <button type="submit" class="btn-cadastro">CADASTRAR</button>
+    </form>
+
+    <div class="links">
+      <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+    </div>
+
+    <div class="footer">
+      © 2026 Barbearia do Oráculo • Todos os direitos reservados
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("cpf");
+
+input.addEventListener("input", () => {
+  let valor = input.value;
+
+  // Remove tudo que não for número
+  valor = valor.replace(/\D/g, "");
+
+  // Aplica máscara CPF
+  valor = valor.replace(/(\d{3})(\d)/, "$1.$2"); 
+  valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+  valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+  input.value = valor;
+});
+
+
+const telefone = document.getElementById("telefone");
+
+telefone.addEventListener("input", () => {
+
+  let valor = telefone.value;
+
+  // remove tudo que não é número
+  valor = valor.replace(/\D/g, "");
+
+  // (00)
+  valor = valor.replace(/(\d{2})(\d)/, "($1) $2");
+
+  // 00000-0000
+  valor = valor.replace(/(\d{5})(\d)/, "$1-$2");
+
+  telefone.value = valor;
+});
+  </script>
+</body>
+</html>

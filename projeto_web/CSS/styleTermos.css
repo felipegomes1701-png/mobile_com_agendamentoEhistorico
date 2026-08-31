@@ -1,0 +1,153 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+:root{
+    --primaria: #001E4F;
+    --secundaria: #155269;
+    --terciaria: #2B99C4;
+    --hover:#0041AB;
+}
+
+body{
+    background: linear-gradient(to bottom, #000117, #001E4F);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ========================================= */
+/* CONTAINER GERAL */
+/* ========================================= */
+
+.termos,
+.privacidade{
+    background-color: rgba(0,0,0,0.6);
+    width: 100%;
+    max-width: 950px;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    animation: aparecer 1s ease;
+}
+
+/* ========================================= */
+/* TITULOS */
+/* ========================================= */
+
+.termos h1,
+.privacidade h1{
+    text-align: center;
+    font-size: clamp(2rem,4vw,3rem);
+    color: var(--terciaria);
+    margin-bottom: 40px;
+}
+
+/* ========================================= */
+/* SUBTITULOS */
+/* ========================================= */
+
+.termos strong,
+.privacidade strong{
+    display: block;
+    font-size: 1.3rem;
+    color: var(--terciaria);
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+/* ========================================= */
+/* TEXTOS */
+/* ========================================= */
+
+.termos p,
+.privacidade p{
+    color: #d1d1d1;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* ========================================= */
+/* LISTAS */
+/* ========================================= */
+
+.privacidade ul{
+    margin-top: 10px;
+    margin-left: 20px;
+    color: #ccc;
+    line-height: 2;
+}
+
+/* ========================================= */
+/* BOTÃO */
+/* ========================================= */
+
+.voltar{
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.voltar a{
+    text-decoration: none;
+    background-color: var(--primaria);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 40px;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+.voltar a:hover{
+    background-color: var(--hover);
+    transform: scale(1.05);
+}
+
+/* ========================================= */
+/* ANIMAÇÃO */
+/* ========================================= */
+
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================= */
+/* RESPONSIVO */
+/* ========================================= */
+
+@media(max-width:768px){
+
+    .termos,
+    .privacidade{
+        padding: 30px 25px;
+    }
+
+    .termos h1,
+    .privacidade h1{
+        font-size: 2rem;
+    }
+
+    .termos p,
+    .privacidade p{
+        font-size: 0.95rem;
+    }
+
+    .termos strong,
+    .privacidade strong{
+        font-size: 1.1rem;
+    }
+}
